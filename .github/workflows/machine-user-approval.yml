@@ -9,11 +9,6 @@ name: Machine user approval
 # Security: pull_request_target and schedule run the default branch's workflow and script, never PR code.
 # The token lives in the `machine-user-approval` environment, which only the default branch can use.
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
-  schedule:
-    # Fallback for Copilot reviews that arrive after the 15-min wait.
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions: {}
